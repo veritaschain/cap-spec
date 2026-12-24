@@ -50,6 +50,7 @@ NCII Request Detected
 ## 2. Colorado AI Act (SB24-205)
 
 **Status:** Enacted 2024; effective date extended to June 30, 2026 by SB25B-004 (signed 2025-08-28). **Repealed and replaced by SB26-189**, signed on 2026-05-14, which regulates automated decision-making technology that materially influences consequential decisions, applies to decisions made on or after 2027-01-01, drops SB24-205's risk-management and impact-assessment requirements, keeps a three-year record-retention duty for developers and deployers, and gives the Attorney General exclusive enforcement (no private right of action). Source: Davis Wright Tremaine analysis (May 2026); the enacted text was not retrieved for this update. The effective date may be affected by pending litigation.  
+**Enforcement (added 2026-12-25):** In *X.AI LLC v. Weiser* (D. Colo., No. 1:26-cv-01515), a court order of 2026-04-27 records that the Attorney General will not enforce SB24-205, or a law replacing it, for violations occurring until 14 days after the court rules on a preliminary-injunction motion. This is taken from secondary sources (Norton Rose Fulbright; Chambers and Partners); the order itself and the state of the motion on 2026-12-25 were not checked.  
 **This section's mapping below refers to SB24-205 as enacted and is kept for reference. It has not been redone for SB26-189; the impact-assessment rows no longer correspond to a requirement.**  
 **Scope:** High-risk AI systems with consequential decisions
 
@@ -104,11 +105,17 @@ CAP-VCP integration enables:
 | State | Law | Status | CAP Relevance |
 |-------|-----|--------|---------------|
 | **Colorado** | SB26-189 (replaces SB24-205; see §2) | Signed 2026-05-14; applies from 2027-01-01 | Medium (3-year record retention; impact assessments dropped) |
-| **California** | Various pending | Legislative | Medium |
+| **California** | California AI Transparency Act (SB 942, 2024), as amended by AB 853 (Stats. 2025, ch. 674); Business and Professions Code §22757 et seq. | Operative 2026-08-02 (§22757.6). Duties for large online platforms and generative-AI hosting platforms from 2027-01-01, and for capture device manufacturers from 2028-01-01 | Low. The Act concerns provenance disclosures carried in content and tools to detect them. A CAP record is kept beside the content, not in it, and is not a latent or manifest disclosure |
 | **Illinois** | BIPA extensions | Enacted | Medium (biometric) |
-| **Texas** | HB 2060 | Under review | Low |
+| **Texas** | Texas Responsible Artificial Intelligence Governance Act (HB 149, 89th Leg., R.S., ch. 1174); Business and Commerce Code chs. 551–554 | In effect since 2026-01-01. Enforced by the Attorney General; no private right of action | Medium. The Act prohibits developing or distributing an AI system with the intent of producing or distributing child sexual abuse material or unlawful sexually explicit deepfakes (Attorney General's summary). GEN_ATTEMPT / GEN_DENY records with `CSAM_RISK` or `NCII_RISK` show how recorded requests were handled; they do not establish intent or its absence |
 
-Rows other than Colorado have not been re-verified since 2026-01-13.
+The California and Texas rows were re-verified on 2026-12-25: California against the
+chaptered text of AB 853, Texas against the Attorney General's summary and the statute
+citation (the statute text was not retrieved). The earlier Texas entry, "HB 2060", is a
+2023 act that created an advisory council and was not a pending regulation. The
+Illinois row has not been re-verified since 2026-01-13. For EU provisions on the same
+subject matter as the Texas row, see [EU-AI-Act.md](EU-AI-Act.md); the regimes are
+separate and apply only within their own jurisdictions.
 
 ---
 
@@ -164,6 +171,10 @@ Manage 1.1 (Risk priorities)   → PolicyID, GEN_DENY logging
 - [TAKE IT DOWN Act (S. 146, 119th Congress)](https://www.congress.gov/bill/119th-congress/senate-bill/146)
 - [Colorado SB24-205](https://leg.colorado.gov/bills/sb24-205)
 - [Davis Wright Tremaine, "Colorado AI Act repeal and new transparency law" (May 2026)](https://www.dwt.com/blogs/privacy--security-law-blog/2026/05/colorado-ai-act-repeal-new-transparency-law) — summary of SB26-189
+- [Norton Rose Fulbright, "xAI sues, DOJ intervenes: enforcement of Colorado AI Act suspended" (May 2026)](https://www.nortonrosefulbright.com/en/insights/publications/2026/05/xai-sues-doj-intervenes-enforcement-of-colorado-ai-act-suspended) — the order of 2026-04-27
+- [Chambers and Partners, Artificial Intelligence 2026, USA – Colorado](https://chambers.com/practice-guides/guides/artificial-intelligence-2026/usa-colorado/trends-and-developments) — the stay covers a replacement law
+- [California AB 853 (2025–2026), chaptered text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB853)
+- [Texas Attorney General, consumer AI rights](https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-ai-rights) — summary of the Texas Act
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
 - [OMB M-25-21](https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf)
 
@@ -171,4 +182,4 @@ Manage 1.1 (Risk priorities)   → PolicyID, GEN_DENY logging
 
 **Document ID:** VSO-CAP-REG-US-001  
 **Version:** 1.0  
-**Last Updated:** 2026-10-25 (TAKE IT DOWN Act, invariant and certification wording corrected; earlier text in Git history)
+**Last Updated:** 2026-12-25 (California and Texas rows re-verified, Colorado enforcement note added); 2026-10-25 (TAKE IT DOWN Act, invariant and certification wording corrected; earlier text in Git history)
