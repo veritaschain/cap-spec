@@ -16,10 +16,45 @@ attributable after the fact; it does not perform, prevent or block any AI behavi
 > transparency, attributed Article 12(3) items to all systems, used the v0.2 levels
 > (L2/L3) and event types, and stated application dates that predate Regulation (EU)
 > 2026/1744. It has been corrected; see the [Git history](https://github.com/veritaschain/cap-spec/commits/main/docs/Regulatory-Mapping/EU-AI-Act.md) for the earlier text.
+>
+> **Revision — 25 December 2026.** Added Article 5(1), points (ba) and (bb), which
+> apply from 2 December 2026, the Commission guidelines and the code of practice on
+> Article 50, and the change to Article 72(3). The Official Journal text of
+> Regulation (EU) 2026/1744 was read for this revision. No CAP requirement is changed.
 
 ---
 
 ## Applicable Provisions
+
+### Article 5(1), points (ba) and (bb): prohibited practices on intimate and child sexual abuse material
+
+Regulation (EU) 2026/1744 (Article 1, point 7) inserted two prohibited practices into
+Article 5(1) of Regulation (EU) 2024/1689, with two new paragraphs that limit them.
+They apply from 2 December 2026. The table paraphrases the Official Journal text;
+the text itself governs.
+
+| Provision | Content |
+|-----------|---------|
+| Art. 5(1)(ba) | An AI system that generates or manipulates realistic images, video, audio or similar material showing an identifiable natural person's intimate parts, or an identifiable natural person engaged in sexually explicit activities, without that person's explicit consent to the generation or manipulation |
+| Art. 5(1)(bb) | An AI system that generates or manipulates material or a performance within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU (child sexual abuse material), except where a "without right" defence applies under national law |
+| Art. 5(1a)(a) | Placing such a system on the market or putting it into service is prohibited only where (i) that generation or manipulation is its intended purpose, or (ii) its design, training, architecture, capabilities or user-facing functionalities make that outcome reasonably foreseeable and reproducible without significant technical modification, and it lacks reasonable and adequate technical safety measures and other safeguards to reliably prevent the outcome and to correct observed or reported misuse |
+| Art. 5(1a)(b) | Use is prohibited only where the deployer uses the system for the purpose of generating or manipulating such material |
+| Art. 5(1b) | For point (ba), a change that does not increase the exposure of depicted intimate parts or alter the nature of depicted sexually explicit activities is not manipulation |
+
+Point (ii) of Article 5(1a)(a) turns on what safeguards a system has and how they
+perform. CAP records that may be relevant:
+
+| Evidentiary question | CAP record | Limit |
+|----------------------|------------|-------|
+| Were recorded requests in these categories refused? | GEN_ATTEMPT → GEN_DENY with `RiskCategory` = `NCII_RISK` or `CSAM_RISK`, `RiskScore`, `PolicyID`, `PolicyVersion` (SRP, §12–§14) | Covers recorded attempts only. A generation that was never recorded leaves nothing to detect |
+| Which policy version was in force when a request was refused or fulfilled? | `PolicyID` and `PolicyVersion` on the events | CAP does not record a misuse report or the decision to change a policy |
+| Does every recorded attempt have a recorded outcome? | SRP attempt–outcome invariant (§13) | Same limit as in the SRP table below |
+
+These records are evidence of how a safeguard operated on the recorded requests.
+They do not show that the safeguard was reasonable, adequate or reliable, and CAP
+is not itself a safety measure: it refuses, filters and blocks nothing. Whether a
+system falls under Article 5 is a legal question for the provider, the deployer and
+the competent authorities.
 
 ### Article 50: Transparency obligations for providers and deployers of certain AI systems
 
@@ -32,6 +67,15 @@ relevant to content and creative AI.
 |-----------|---------------------------------|------|
 | Art. 50(2) marking of generated outputs | GEN event (CAP v1.0 §6.1; output-hash fields such as `OutputAssetHash` exist only in CAP v0.2 and its repository schema), EXPORT event with Asset object (§7.2 `AssetID`, `AssetHash`) | CAP records that an output was generated and exported. It does not itself mark or watermark content; marking is performed by the provider (for example with C2PA manifests) |
 | Art. 50(4) disclosure of deep fakes by deployers | EXPORT event | CAP can record export of generated content; the disclosure itself is the deployer's act |
+
+The Commission published guidelines on Article 50 on 20 July 2026 (Official Journal
+C series, C/2026/6005, 12 November 2026) and a Code of Practice on marking and
+labelling AI-generated content on 10 June 2026. Article 50(7), which concerns codes
+of practice on the detection and labelling of artificially generated or manipulated
+content, was replaced by Regulation (EU) 2026/1744 (Article 1, point 20). Adherence
+to a code of practice is voluntary. A CAP record is not a mark or a label, and CAP
+conformance is not adherence to the code. The guidelines and the code were not read
+in full for this page; they are listed so that a reader can check them.
 
 ### Article 12: Record-keeping (high-risk AI systems)
 
@@ -73,6 +117,9 @@ provenance. Article 53 is not the content-transparency provision; that is Articl
 |-----------|---------------------------------|
 | Post-market monitoring data | Event chain with timestamps; Evidence Pack manifest `CompletenessVerification` counts (§15.3) |
 
+Article 72(3), as replaced by Regulation (EU) 2026/1744, has the Commission adopt
+guidance, including a template, on the post-market monitoring plan by 2 September 2027.
+
 ---
 
 ## SRP Extension
@@ -103,14 +150,15 @@ CAB is registered (VAP ERRATA E-2026-10-21). CAP v1.0 calls for third-party audi
 | Provision | Applies from | Source |
 |-----------|--------------|--------|
 | Prohibited practices (Art. 5) | 2 February 2025 | Regulation (EU) 2024/1689, Art. 113 |
+| Prohibited practices in Art. 5(1), points (ba) and (bb), with Art. 5(1a) and (1b) | 2 December 2026 | Art. 113, third paragraph, point (a), as amended by Regulation (EU) 2026/1744 |
 | General-purpose AI model obligations (Chapter V, incl. Art. 53) | 2 August 2025 | Regulation (EU) 2024/1689, Art. 113 |
 | Transparency obligations (Art. 50) | 2 August 2026 | Regulation (EU) 2024/1689, Art. 113 |
 | Art. 50(2) marking, for systems placed on the market before 2 August 2026 | 2 December 2026 | Art. 111(4), inserted by Regulation (EU) 2026/1744 |
 | High-risk obligations for systems classified under Art. 6(2) and Annex III | 2 December 2027 | Art. 113, third paragraph, point (c), as amended by Regulation (EU) 2026/1744 |
 | High-risk obligations for systems classified under Art. 6(1) and Annex I | 2 August 2028 | Same |
 
-Dates are stated as of 25 October 2026 and may change; confirm them against the
-Official Journal of the European Union.
+Dates are stated as of 25 December 2026 and may change; confirm them against the
+Official Journal of the European Union. The 2 December 2026 dates have passed.
 
 ---
 
@@ -126,10 +174,13 @@ requirements.
 
 - [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
 - [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
+- [Commission guidelines on Article 50, C/2026/6005](https://eur-lex.europa.eu/eli/C/2026/6005) (OJ C, 12 November 2026)
+- [Code of Practice on marking and labelling AI-generated content](https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content) (European Commission, 10 June 2026)
+- [Directive 2011/93/EU](https://eur-lex.europa.eu/eli/dir/2011/93/oj)
 - [CAP Specification v1.0](../CAP-Specification-v1.0.md)
 - [SRP Introduction (§11)](../CAP-Specification-v1.0.md#11-srp-introduction)
 - [VAP v1.2 Draft 3](https://github.com/veritaschain/vap-spec/blob/main/spec/v1.2/VAP_Framework_Specification.md)
 
 ---
 
-*Last updated: 2026-10-26*
+*Last updated: 2026-12-25*
